@@ -75,7 +75,11 @@ ESP32（家裡，長連線訂閱 home/garage topic）
 | Apple Services ID | `com.wifigate.web`（網頁 Apple 登入；Return URL `https://ding-wifi-gate.vercel.app/api/auth/callback/apple`） |
 | Apple Key ID | `BDNA53MGXA`（Sign in with Apple；`.p8` 只能下載一次，自己備份） |
 
-完整密碼在 `.env.local`（不進 git）。需要的環境變數：
+完整密碼在 `.env.local`（不進 git）；韌體的 Wi-Fi／MQTT 帳密在 `firmware/main/secrets.h`（不進 git）。
+韌體和後端都會驗證 MQTT 伺服器憑證；韌體的根憑證寫在 `secrets.h`，換 broker 要一起換。
+裝置和後端（Vercel）用不同的 MQTT 帳號。
+
+需要的環境變數：
 - `LINE_CHANNEL_SECRET`
 - `LINE_CHANNEL_ACCESS_TOKEN`
 - `MQTT_HOST` / `MQTT_PORT` / `MQTT_USERNAME` / `MQTT_PASSWORD`（topic 改存在 `gates.mqtt_topic`，`MQTT_TOPIC` 已不使用）
@@ -99,7 +103,9 @@ ESP32（家裡，長連線訂閱 home/garage topic）
 ding-wifi-gate/
 ├── firmware/
 │   └── main/
-│       └── main.ino       # ESP32 韌體：連 Wi-Fi + 訂閱 MQTT + 繼電器控制
+│       ├── main.ino       # ESP32 韌體：連 Wi-Fi + 訂閱 MQTT + 繼電器控制
+│       ├── secrets.example.h # 設定範本；複製成 secrets.h 填 Wi-Fi、MQTT 帳密、根憑證
+│       └── secrets.h      # 真正的帳密（不進 git）
 ├── app/
 │   ├── page.tsx           # 公開密碼開門頁（輸入密碼→開門→關門按鈕）
 │   ├── manifest.ts        # 加入主畫面用（沒設 start_url：從哪頁加就從哪頁開）

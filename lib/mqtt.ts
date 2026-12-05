@@ -21,7 +21,6 @@ export async function publishMQTT(gate: Gate, action: string): Promise<void> {
     const client = mqtt.connect(MQTT_URL, {
       username: process.env.MQTT_USERNAME,
       password: process.env.MQTT_PASSWORD,
-      rejectUnauthorized: false,
       connectTimeout: PUBLISH_TIMEOUT_MS,
       reconnectPeriod: 0, // 失敗就放棄，不要在背景一直重連
     });

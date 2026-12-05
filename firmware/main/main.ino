@@ -2,16 +2,8 @@
 #include <WiFiClientSecure.h>
 #include <PubSubClient.h>
 
-// Wi-Fi
-const char* WIFI_SSID     = "james";
-const char* WIFI_PASSWORD = "19930318";
-
-// HiveMQ MQTT
-const char* MQTT_HOST     = "ae9640ca2d934e45945aeaca2fc6d8e1.s1.eu.hivemq.cloud";
-const int   MQTT_PORT     = 8883;
-const char* MQTT_USER     = "j606888";
-const char* MQTT_PASS     = "gVXExs!v8BF3PdD";
-const char* MQTT_TOPIC    = "home/garage";
+// Wi-Fi、MQTT 帳密與根憑證放在 secrets.h（不進 git）。第一次請複製 secrets.example.h 成 secrets.h 再填值
+#include "secrets.h"
 
 const int PIN_OPEN  = 26;
 const int PIN_CLOSE = 27;
@@ -68,7 +60,7 @@ void setup() {
   pinMode(PIN_CLOSE, OUTPUT); digitalWrite(PIN_CLOSE, HIGH);
   pinMode(PIN_STOP,  OUTPUT); digitalWrite(PIN_STOP,  HIGH);
 
-  wifiClient.setInsecure();
+  wifiClient.setCACert(MQTT_ROOT_CA);  // 驗證 broker 憑證，不接受冒充的伺服器
   mqttClient.setServer(MQTT_HOST, MQTT_PORT);
   mqttClient.setCallback(onMessage);
 

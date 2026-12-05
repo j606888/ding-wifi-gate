@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# ESP32 韌體的 Wi-Fi／MQTT 帳密
+firmware/main/secrets.h
